@@ -1,27 +1,67 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Lab 4</title>
-<link rel="stylesheet" href="styles.css">
-<script src="https://d3js.org/d3.v7.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vietnam Population Density Map - Lab 07</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
-
-<h2>Trinh Ngoc Tuan Khoa</h2>
-<p>ITITIU23032</p></p>
-<p>Data Science and Data Visualization</p>
-<p>Lab 4 – D3.js - Transition, Update, Enter & Exit</p>
-<p>This is all my own work. I did not copy the code from any other source.</p>
-
-<button id="add-btn">Add Province</button>
-<button id="remove-btn">Remove Province</button>
-
-<select id="sort-select">
-    <option value="GDP">Sort by GDP</option>
-    <option value="name">Sort by Name</option>
-</select>
-
-<svg width="800" height="500"></svg>
-
-<script src="script.js"></script>
+    <main class="container">
+        <header class="header"> 
+        <h2>Lab 7</h2>
+        <p>Name: Trinh Ngoc Tuan Khoa</p
+        <p>ID: ITITIU_23032</p>
+        <p>Course: Data Science and Data Visualization</p>
+        <p>Lab 7 – D3.js – GeoMapping</p>
+        <p>This is all my own work. I did not copy the code from any other source. </p>
+            <h2>Vietnam Geographic Data Explorer</h1>
+            <p>Explore population density and geographical area across Vietnam's historical 63 provinces. </p>
+        </header>
+        <section class="dashboard">
+            <div class="control-panel">
+                <div class="control-group">
+                    <label for="metricSelect"> Select Data </label>
+                    <select id="metricSelect">
+                        <option value="density"> Population Density </option>
+                        <option value="area">  Province Area </option>
+                    </select>
+                </div>
+                <div class="statistics">
+                    <div class="stat-card">
+                        <span>Total Provinces</span>
+                        <strong id="provinceCount">--</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Matched Data</span>
+                        <strong id="matchedCount">--</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="map-card">
+                <div class="map-heading">
+                    <div>
+                        <h2 id="mapTitle"> Population Density </h2>
+                        <p id="mapSubtitle"> People per square kilometer </p>
+                    </div>
+                </div>
+                <div id="mapContainer">
+                    <svg id="map"></svg>
+                    <div id="tooltip" class="tooltip"></div>
+                </div>
+                <div class="legend-container">
+                    <h3>Map Legend</h3>
+                    <div id="legend"></div>
+                </div>
+                <div class="source-note">
+                    <strong>Source:</strong>
+                    Vietnam GeoJSON and Province CSV.
+                    <br> Historical administrative boundaries: 63 provincial-level units before 2025.
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
 </body>
 </html>
