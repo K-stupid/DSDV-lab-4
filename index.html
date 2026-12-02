@@ -19,49 +19,95 @@
             <h2>Vietnam Geographic Data Explorer</h1>
             <p>Explore population density and geographical area across Vietnam's historical 63 provinces. </p>
         </header>
-        <section class="dashboard">
-            <div class="control-panel">
+          <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>  Vietnam Provincial Data Map </h1>
+            <p>
+                Interactive visualization of population,
+                geographical area and economic data
+                across 34 provinces and cities.
+            </p>
+        </header>
+        <!-- DASHBOARD -->
+        <main class="dashboard">
+            <!-- CONTROL PANEL -->
+            <aside class="control-panel">
+                <h2>Map Controls</h2>
+                <!-- SEARCH -->
                 <div class="control-group">
-                    <label for="metricSelect"> Select Data </label>
+                    <label for="provinceSearch">
+                        Search Province
+                    </label>
+                    <input
+                        type="text"
+                        id="provinceSearch"
+                        placeholder="Enter province name..."
+                    >
+                </div>
+                <!-- METRIC SELECT -->
+                <div class="control-group">
+                    <label for="metricSelect">
+                        Select Map Metric
+                    </label>
                     <select id="metricSelect">
-                        <option value="density"> Population Density </option>
-                        <option value="area">  Province Area </option>
+                        <option value="density">
+                            Population Density
+                        </option>
+                        <option value="area">
+                            Province Area
+                        </option>
+                        <option value="population">
+                            Population
+                        </option>
+                        <option value="grdp">
+                            GRDP
+                        </option>
                     </select>
                 </div>
+                <!-- STATISTICS -->
                 <div class="statistics">
                     <div class="stat-card">
                         <span>Total Provinces</span>
-                        <strong id="provinceCount">--</strong>
+                        <strong id="provinceCount">
+                            0
+                        </strong>
                     </div>
                     <div class="stat-card">
-                        <span>Matched Data</span>
-                        <strong id="matchedCount">--</strong>
+                        <span>Matched Provinces</span>
+                        <strong id="matchedCount">
+                            0/0
+                        </strong>
                     </div>
                 </div>
-            </div>
-            <div class="map-card">
+            </aside>
+            <!-- MAP CARD -->
+            <section class="map-card">
+                <!-- MAP TITLE -->
                 <div class="map-heading">
-                    <div>
-                        <h2 id="mapTitle"> Population Density </h2>
-                        <p id="mapSubtitle"> People per square kilometer </p>
-                    </div>
+                    <h2 id="mapTitle">
+                        Population Density
+                    </h2>
+                    <p id="mapSubtitle">
+                        People per square kilometer
+                    </p>
                 </div>
+                <!-- MAP CONTAINER -->
                 <div id="mapContainer">
                     <svg id="map"></svg>
-                    <div id="tooltip" class="tooltip"></div>
+                    <div
+                        id="tooltip"
+                        class="tooltip">
+                    </div>
                 </div>
+                <!-- LEGEND -->
                 <div class="legend-container">
                     <h3>Map Legend</h3>
                     <div id="legend"></div>
                 </div>
-                <div class="source-note">
-                    <strong>Source:</strong>
-                    Vietnam GeoJSON and Province CSV.
-                    <br> Historical administrative boundaries: 63 provincial-level units before 2025.
-                </div>
-            </div>
-        </section>
-    </main>
+            </section>
+        </main>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
